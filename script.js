@@ -79,6 +79,25 @@ function updateDday() {
   byId("seconds").textContent = twoDigits(seconds % 60);
 }
 
+function applyTheme(theme) {
+  const neon = theme === "neon";
+  document.documentElement.dataset.theme = theme;
+  byId("theme-toggle").textContent = neon ? "기본 모드" : "네온 모드"; // 누르면 바뀔 모드
+  document.querySelector('meta[name="theme-color"]').content = neon ? "#120726" : "#f8c9cb";
+}
+
+function toggleTheme() {
+  const theme = document.documentElement.dataset.theme === "neon" ? "basic" : "neon";
+  applyTheme(theme);
+  try {
+    localStorage.setItem("theme", theme);
+  } catch {
+    // 저장이 막힌 브라우저에서는 이번 방문에만 적용한다.
+  }
+}
+
+applyTheme(document.documentElement.dataset.theme || "basic");
+byId("theme-toggle").addEventListener("click", toggleTheme);
 fillEventInfo();
 updateDday();
 setInterval(updateDday, 1000);

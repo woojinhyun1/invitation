@@ -1,9 +1,41 @@
 :root {
   color-scheme: light;
+  --outside: #f1b3b7;
   --pink: #f8c9cb;
   --red: #c93024;
+  --on-red: #fff;
   --ink: #3b1018;
   --paper: #fffafa;
+  --title: var(--ink);
+  --dday: var(--red);
+  --button: var(--ink);
+  --on-button: #fff;
+  --envelope-inside: #8f1d1b;
+  --envelope-light: #dc4433;
+  --envelope-dark: #b8281f;
+}
+
+/* 네온 모드: 배치는 그대로 두고 색만 바꾼다 */
+:root[data-theme="neon"] {
+  color-scheme: dark;
+  --outside: #07030f;
+  --pink: #120726;
+  --red: #ff2fb3;
+  --on-red: #16001f;
+  --ink: #f3ecff;
+  --paper: #1d0d3a;
+  --title: #2ff3ff;
+  --dday: #c6ff2e;
+  --button: #2ff3ff;
+  --on-button: #06121a;
+  --envelope-inside: #7a12d6;
+  --envelope-light: #ff5cc6;
+  --envelope-dark: #e0149a;
+}
+
+[data-theme="neon"] h1,
+[data-theme="neon"] .dday {
+  text-shadow: 0 0 18px color-mix(in srgb, currentColor 55%, transparent);
 }
 
 * {
@@ -16,7 +48,7 @@
 }
 
 body {
-  background: #f1b3b7;
+  background: var(--outside);
   color: var(--ink);
   font: 17px/1.7 "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
   word-break: keep-all;
@@ -34,6 +66,7 @@ main {
 
 h1 {
   margin-block: 8px 16px;
+  color: var(--title);
   font-size: clamp(36px, 11vw, 50px);
   font-weight: 800;
   line-height: 1.15;
@@ -48,8 +81,8 @@ h2 {
 
 .draft {
   padding: 10px 20px;
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--button);
+  color: var(--on-button);
   font-size: 16px;
   line-height: 1.45;
   text-align: center;
@@ -57,6 +90,7 @@ h2 {
 
 /* 첫 화면: 봉투에서 D-Day 카드가 나온 모습 */
 .hero {
+  position: relative;
   display: flex;
   flex-direction: column;
   min-height: 100svh;
@@ -64,6 +98,22 @@ h2 {
 
 .draft:not([hidden]) ~ .hero {
   min-height: calc(100svh - 66px);
+}
+
+.theme-toggle {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--button);
+  color: var(--on-button);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
 }
 
 .hero-text {
@@ -104,7 +154,7 @@ h2 {
 }
 
 .dday {
-  color: var(--red);
+  color: var(--dday);
   font-size: clamp(46px, 16vw, 72px);
   font-weight: 800;
   line-height: 1.1;
@@ -116,7 +166,7 @@ h2 {
 .countdown {
   padding: 28px 20px 64px;
   background: var(--red);
-  color: #fff;
+  color: var(--on-red);
   text-align: center;
 }
 
@@ -185,17 +235,20 @@ h2 {
   min-height: 52px;
   padding: 8px 12px;
   border-radius: 6px;
-  background: var(--ink);
-  color: #fff;
+  background: var(--button);
+  color: var(--on-button);
   font-weight: 700;
   text-decoration: none;
 }
 
-.map-links a:active {
+.map-links a:active,
+.theme-toggle:active {
   background: var(--red);
+  color: var(--on-red);
 }
 
-.map-links a:focus-visible {
+.map-links a:focus-visible,
+.theme-toggle:focus-visible {
   outline: 3px solid var(--red);
   outline-offset: 3px;
 }
