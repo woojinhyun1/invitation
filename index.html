@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- TODO: 행사 정보가 정해지면 아래 제목과 설명을 script.js의 EVENT와 함께 고친다. -->
+  <title>TODO 행사명</title>
+  <meta name="description" content="TODO 일시와 장소">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="TODO 행사명">
+  <meta property="og:description" content="TODO 일시와 장소">
+  <!-- TODO: 배포 주소가 정해지면 og:url과 og:image(미리보기 사진의 전체 주소)를 추가한다. -->
+  <meta name="theme-color" content="#f8c9cb">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <p class="draft" id="draft" hidden>임시 초대장입니다. 행사명, 일시, 장소는 아직 정해지지 않았습니다.</p>
+    <noscript><p class="draft">행사 정보를 보려면 자바스크립트를 켜 주세요.</p></noscript>
+
+    <section class="hero">
+      <div class="hero-text">
+        <p>초대합니다</p>
+        <h1 data-event="name"></h1>
+        <p><time data-event="date"></time><br><span data-event="place"></span></p>
+      </div>
+      <div class="envelope">
+        <svg class="envelope-back" viewBox="0 0 480 340" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 170 L222 10 Q240 -2 258 10 L480 170 V340 H0Z" fill="#8f1d1b"/>
+        </svg>
+        <div class="card">
+          <p class="dday" id="dday"></p>
+          <p id="dday-note"></p>
+        </div>
+        <svg class="envelope-front" viewBox="0 0 480 170" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 0 L226 112 Q240 119 254 112 L480 0 V171 H0Z" fill="#c93024"/>
+          <path d="M0 0 L226 112 L0 171Z" fill="#dc4433"/>
+          <path d="M480 0 L254 112 L480 171Z" fill="#b8281f"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="countdown">
+      <h2 id="countdown-title">행사까지 남은 시간</h2>
+      <dl id="countdown">
+        <div><dd id="days">0</dd><dt>일</dt></div>
+        <div><dd id="hours">00</dd><dt>시간</dt></div>
+        <div><dd id="minutes">00</dd><dt>분</dt></div>
+        <div><dd id="seconds">00</dd><dt>초</dt></div>
+      </dl>
+    </section>
+
+    <section class="greeting">
+      <h2>모시는 글</h2>
+      <p data-event="message"></p>
+    </section>
+
+    <section class="location">
+      <h2>오시는 길</h2>
+      <p class="place" data-event="place"></p>
+      <p data-event="address"></p>
+      <iframe id="map" title="행사 장소 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <div class="map-links">
+        <a id="kakao-map" target="_blank" rel="noopener">카카오맵으로 열기</a>
+        <a id="naver-map" target="_blank" rel="noopener">네이버 지도로 열기</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
